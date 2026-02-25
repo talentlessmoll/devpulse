@@ -1,0 +1,5 @@
+{
+  "name": "DevPulse",
+  "description": "A professional developer utility suite for JSON formatting, SQL beautification, Regex testing, Diff checking, and Unit conversion.",
+  "requestFramePermissions": []
+}

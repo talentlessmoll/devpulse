@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0B0D10;
+  --color-surface: #151A21;
+  --color-accent: #40E0FF;
+  --color-text-main: #E9EEF5;
+  --color-text-muted: #94A3B8;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-main font-sans;
+  }
+}
+
+/* PrismJS Dark Theme Overrides */
+code[class*="language-"],
+pre[class*="language-"] {
+  @apply text-text-main font-mono text-sm;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  @apply text-slate-500;
+}
+
+.token.punctuation {
+  @apply text-slate-400;
+}
+
+.token.namespace {
+  @apply opacity-70;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  @apply text-accent;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  @apply text-emerald-400;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  @apply text-sky-400;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  @apply text-violet-400;
+}
+
+.token.function,
+.token.class-name {
+  @apply text-yellow-400;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  @apply text-orange-400;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-surface border-2 border-background rounded-full hover:bg-slate-700;
+}
+
+/* Editor Styles */
+.editor-container {
+  @apply bg-background border border-slate-800 rounded-lg overflow-hidden focus-within:border-accent transition-colors;
+}
+
+.editor-textarea {
+  outline: none !important;
+}
