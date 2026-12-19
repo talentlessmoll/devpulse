@@ -1,103 +1,61 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0B0D10;
-  --color-surface: #151A21;
-  --color-accent: #40E0FF;
-  --color-text-main: #E9EEF5;
-  --color-text-muted: #94A3B8;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-draft: var(--hk-draft);
+  --color-pane: var(--hk-pane);
+  --color-well: var(--hk-well);
+  --color-gridline: var(--hk-line);
+  --color-gridline-hi: var(--hk-line-hi);
+  --color-ink: var(--hk-ink);
+  --color-muted: var(--hk-muted);
+  --color-bp: var(--hk-bp);
+  --color-bp-soft: var(--hk-bp-soft);
+}
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --hk-draft: #f4f7fb;
+  --hk-pane: #ffffff;
+  --hk-well: #eef3f9;
+  --hk-line: #d4deec;
+  --hk-line-hi: #b2c3db;
+  --hk-ink: #0f172a;
+  --hk-muted: #475569;
+  --hk-bp: #1d4ed8;
+  --hk-bp-soft: rgba(29, 78, 216, 0.09);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --hk-draft: #09111f;
+  --hk-pane: #0f1b30;
+  --hk-well: #0a1426;
+  --hk-line: #1e3152;
+  --hk-line-hi: #2f4b7a;
+  --hk-ink: #eaf1fc;
+  --hk-muted: #8ea4c7;
+  --hk-bp: #60a5fa;
+  --hk-bp-soft: rgba(96, 165, 250, 0.14);
 }
 
 @layer base {
-  body {
-    @apply bg-background text-text-main font-sans;
+  html, body {
+    background-color: var(--hk-draft);
+    color: var(--hk-ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
+  * { border-color: var(--hk-line); }
+  :focus-visible { outline: 2px solid var(--hk-bp); outline-offset: 2px; }
 }
 
-/* PrismJS Dark Theme Overrides */
-code[class*="language-"],
-pre[class*="language-"] {
-  @apply text-text-main font-mono text-sm;
-}
-
-.token.comment,
-.token.prolog,
-.token.doctype,
-.token.cdata {
-  @apply text-slate-500;
-}
-
-.token.punctuation {
-  @apply text-slate-400;
-}
-
-.token.namespace {
-  @apply opacity-70;
-}
-
-.token.property,
-.token.tag,
-.token.boolean,
-.token.number,
-.token.constant,
-.token.symbol,
-.token.deleted {
-  @apply text-accent;
-}
-
-.token.selector,
-.token.attr-name,
-.token.string,
-.token.char,
-.token.builtin,
-.token.inserted {
-  @apply text-emerald-400;
-}
-
-.token.operator,
-.token.entity,
-.token.url,
-.language-css .token.string,
-.style .token.string {
-  @apply text-sky-400;
-}
-
-.token.atrule,
-.token.attr-value,
-.token.keyword {
-  @apply text-violet-400;
-}
-
-.token.function,
-.token.class-name {
-  @apply text-yellow-400;
-}
-
-.token.regex,
-.token.important,
-.token.variable {
-  @apply text-orange-400;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-background;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-surface border-2 border-background rounded-full hover:bg-slate-700;
-}
-
-/* Editor Styles */
-.editor-container {
-  @apply bg-background border border-slate-800 rounded-lg overflow-hidden focus-within:border-accent transition-colors;
-}
-
-.editor-textarea {
-  outline: none !important;
+.hk-blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--hk-bp) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--hk-bp) 6%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
